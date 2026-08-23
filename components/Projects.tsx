@@ -8,7 +8,7 @@ export default function Evidence() {
         <div className="evidence-layout">
           <div>
             <p className="eyebrow">
-              02 / EVIDENCE
+              03 / EVIDENCE
             </p>
 
             <h2>

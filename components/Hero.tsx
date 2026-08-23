@@ -66,8 +66,9 @@ export default function Hero() {
           <div>
             <span>비공개</span>
             <strong>개인 연락처</strong>
-            <strong>사내 기밀</strong>
-            <strong>인증 정보</strong>
+            <strong>실명</strong>
+            <strong>얼굴</strong>
+            <strong>학교</strong>
           </div>
         </div>
       </aside>

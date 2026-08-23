@@ -1,42 +1,42 @@
 import type { BugFix, Project, Strength } from "@/types/portfolio";
 
 export const strengths: Strength[] = [
-  {
-    number: "01",
-    title: "복잡한 정보를 구조화합니다",
-    keyword: "INFORMATION ARCHITECTURE",
-    situation:
-      "관리자 시스템에서 많은 업무 정보와 상태를 한 화면에서 확인해야 하는 상황이 있었습니다.",
-    action:
-      "사용자가 실제로 확인해야 하는 정보를 우선순위에 따라 나누고, 재사용 가능한 UI와 상태 관리 구조를 설계했습니다.",
-    result:
-      "필요한 정보를 빠르게 파악할 수 있도록 화면 구조를 단순화하고 반복되는 UI를 컴포넌트화했습니다.",
-    evidence: "관리자 시스템 · 대시보드",
-  },
-  {
-    number: "02",
-    title: "데이터를 화면으로 연결합니다",
-    keyword: "DATA VISUALIZATION",
-    situation:
-      "개인회생 관련 데이터를 관리자가 빠르게 파악해야 하는 대시보드가 필요했습니다.",
-    action:
-      "ECharts와 Highcharts를 활용해 데이터를 시각화하고 중요한 지표가 먼저 보이도록 화면을 구성했습니다.",
-    result:
-      "복잡한 데이터를 그래프와 지표로 한눈에 확인할 수 있는 대시보드를 구현했습니다.",
-    evidence: "개인회생 개시결정 대시보드",
-  },
-  {
-    number: "03",
-    title: "반복되는 작업을 줄입니다",
-    keyword: "AUTOMATION",
-    situation:
-      "관리자 페이지에서 반복적으로 데이터를 정리하고 다운로드해야 하는 업무가 있었습니다.",
-    action:
-      "ExcelJS를 활용해 화면의 데이터를 엑셀 파일로 변환하고 다운로드할 수 있는 기능을 구현했습니다.",
-    result:
-      "반복적인 데이터 정리 작업을 화면에서 바로 처리할 수 있도록 개선했습니다.",
-    evidence: "문의유입 총괄 페이지",
-  },
+{
+  number: "01",
+  title: "목표를 정하고 끝까지 실행합니다",
+  keyword: "EXECUTION",
+  situation:
+    "정보처리기사 필기시험을 준비하며 여러 과목의 핵심 개념과 기출문제를 짧은 기간 안에 정리해야 했습니다.",
+  action:
+    "소프트웨어공학, 데이터베이스, 운영체제, 네트워크, 전자계산기 구조 등의 개념을 학습하고 기출문제를 반복해서 풀었습니다. 시험 전에는 제한 시간을 두고 실제 시험처럼 문제를 풀며 부족한 부분을 다시 확인했습니다.",
+  result:
+    "실제 필기시험에 응시했고, 시험 직후 가채점에서 합격 기준을 충족했습니다.",
+  evidence: "정보처리기사 필기시험 · 가채점 결과",
+},
+{
+  number: "02",
+  title: "복잡한 개념을 구조화해서 이해합니다",
+  keyword: "STRUCTURED LEARNING",
+  situation:
+    "정보처리기사와 네트워크 관련 내용을 공부하면서 비슷한 개념의 차이와 동작 방식을 구분해야 했습니다.",
+  action:
+    "OSI 7계층, TCP/UDP, SNMP, VPN, SPI 등의 개념을 각각의 역할과 동작 방식을 기준으로 비교하고, 헷갈리는 내용을 다시 찾아 정리했습니다.",
+  result:
+    "단순히 용어를 암기하는 것보다 각 개념의 역할과 관계를 비교하면서 이해하는 학습 방식을 만들었습니다.",
+  evidence: "네트워크 학습 · 개념 비교 및 정리",
+},
+{
+  number: "03",
+  title: "결과를 직접 확인하고 개선합니다",
+  keyword: "ITERATION",
+  situation:
+    "React, Next.js, TypeScript로 포트폴리오를 제작하면서 코드뿐 아니라 실제 사용 화면의 완성도도 확인해야 했습니다.",
+  action:
+    "브라우저에서 화면을 직접 확인하고 헤더 구성, Section 이동, 레이아웃 등의 문제를 발견할 때마다 코드를 수정한 뒤 다시 실행해 결과를 확인했습니다.",
+  result:
+    "코드를 작성하는 것에서 끝내지 않고 실제 화면을 기준으로 문제를 발견하고 수정하는 과정을 반복했습니다.",
+  evidence: "React · Next.js · TypeScript 포트폴리오",
+},
 ];
 
 export const projects: Project[] = [

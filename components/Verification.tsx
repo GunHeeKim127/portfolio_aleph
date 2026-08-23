@@ -125,7 +125,8 @@ export default function Verification() {
 
           <p>
             <strong>AI 말을 안 들은 일</strong>
-            불필요한 개인정보와 확인할 수 없는 성과 수치는 제외
+            불필요한 메뉴를 보여주어 메뉴 수정과 메뉴를 눌렀을때 작동하는 기능 수정
+            불필요한 개인정보와 확인할 수 없는 성과 수치는 제외  
           </p>
         </div>
       </div>

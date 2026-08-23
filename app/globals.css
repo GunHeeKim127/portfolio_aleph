@@ -958,105 +958,676 @@ footer p {
     flex-direction: column;
   }
 }
+/* =========================================
+   HEADER
+   Header.tsx 전용
+========================================= */
+
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
 
-  height: 72px;
+  width: 100%;
+  height: 76px;
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
 
-  gap: 30px;
-  padding: 0 32px;
+  padding: 0 48px;
 
-  background: rgba(245, 245, 242, 0.92);
+  background: rgba(247, 247, 244, 0.96);
   border-bottom: 1px solid var(--line);
 
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.logo {
-  flex: 0 0 auto;
 
-  font-size: 24px;
+/* =========================================
+   LOGO
+========================================= */
+
+.site-header .logo {
+  flex-shrink: 0;
+
+  display: inline-flex;
+  align-items: baseline;
+
+  color: var(--text);
+
+  font-size: 28px;
   font-weight: 800;
-  letter-spacing: -0.05em;
+  line-height: 1;
+
+  letter-spacing: -0.07em;
+
+  transition: opacity 0.2s ease;
 }
 
-.logo span {
-  color: #777;
+.site-header .logo span {
+  margin-left: 2px;
+  color: var(--accent);
 }
 
-.site-navigation {
-  min-width: 0;
+.site-header .logo:hover {
+  opacity: 0.7;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.site-header .site-navigation {
+  display: flex;
+  align-items: center;
+
+  gap: 34px;
+
+  margin-left: auto;
+}
+
+.site-header .site-navigation a {
+  position: relative;
 
   display: flex;
   align-items: center;
-  justify-content: flex-end;
 
-  gap: 26px;
-}
-
-.site-navigation a {
-  position: relative;
-
-  flex: 0 0 auto;
+  height: 76px;
 
   color: var(--muted);
 
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+
   white-space: nowrap;
+
+  transition: color 0.2s ease;
 }
 
-.site-navigation a::after {
+
+/* 메뉴 밑줄 */
+
+.site-header .site-navigation a::after {
   content: "";
 
   position: absolute;
-  left: 0;
-  bottom: -6px;
+
+  left: 50%;
+  bottom: 20px;
 
   width: 0;
-  height: 1px;
+  height: 2px;
 
   background: var(--text);
+
+  transform: translateX(-50%);
 
   transition: width 0.2s ease;
 }
 
-.site-navigation a:hover {
+
+.site-header .site-navigation a:hover {
   color: var(--text);
 }
 
-.site-navigation a:hover::after {
+
+.site-header .site-navigation a:hover::after {
   width: 100%;
 }
-@media (max-width: 760px) {
+
+
+/* =========================================
+   KEYBOARD ACCESSIBILITY
+========================================= */
+
+.site-header .logo:focus-visible,
+.site-header .site-navigation a:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 5px;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
   .site-header {
-    height: 64px;
+    height: 72px;
+    padding: 0 32px;
+  }
+
+  .site-header .logo {
+    font-size: 26px;
+  }
+
+  .site-header .site-navigation {
+    gap: 24px;
+  }
+
+  .site-header .site-navigation a {
+    height: 72px;
+    font-size: 12px;
+  }
+
+  .site-header .site-navigation a::after {
+    bottom: 18px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 680px) {
+  .site-header {
+    height: 68px;
     padding: 0 20px;
   }
 
-  .site-navigation {
-    flex: 1;
-    justify-content: flex-start;
+  .site-header .logo {
+    font-size: 24px;
+  }
+
+  .site-header .site-navigation {
+    min-width: 0;
+
+    margin-left: 24px;
+
+    gap: 20px;
 
     overflow-x: auto;
     overflow-y: hidden;
 
-    gap: 18px;
-
     scrollbar-width: none;
   }
 
-  .site-navigation::-webkit-scrollbar {
+  .site-header .site-navigation::-webkit-scrollbar {
     display: none;
   }
 
-  .site-navigation a {
+  .site-header .site-navigation a {
+    flex-shrink: 0;
+
+    height: 68px;
+
+    font-size: 12px;
+  }
+
+  .site-header .site-navigation a::after {
+    bottom: 16px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+  .site-header {
+    padding: 0 16px;
+  }
+
+  .site-header .logo {
+    font-size: 22px;
+  }
+
+  .site-header .site-navigation {
+    margin-left: 20px;
+    gap: 18px;
+  }
+
+  .site-header .site-navigation a {
     font-size: 11px;
+  }
+}
+/* =========================================
+   PROJECTS
+   Projects.tsx 전용
+========================================= */
+
+.projects-section {
+  position: relative;
+  padding: 140px 0 160px;
+  background: var(--bg, #f7f7f4);
+}
+
+
+/* =========================================
+   PROJECTS HEADER
+========================================= */
+
+.projects-section .projects-heading {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(320px, 1fr);
+  gap: 80px;
+
+  max-width: 1180px;
+  margin: 0 auto 80px;
+  padding: 0 40px;
+}
+
+.projects-section .projects-heading .eyebrow {
+  margin-bottom: 22px;
+}
+
+.projects-section .projects-heading h2 {
+  margin: 0;
+
+  font-size: clamp(34px, 4vw, 58px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+}
+
+.projects-section .projects-intro {
+  align-self: end;
+
+  margin: 0;
+
+  color: var(--muted, #777);
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   PROJECT LIST
+========================================= */
+
+.projects-section .projects-list {
+  width: min(1180px, calc(100% - 80px));
+  margin: 0 auto;
+
+  border-top: 1px solid var(--line, #d9d9d4);
+}
+
+
+/* =========================================
+   PROJECT ITEM
+========================================= */
+
+.projects-section .project-item {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+
+  min-height: 300px;
+
+  padding: 42px 0;
+
+  border-bottom: 1px solid var(--line, #d9d9d4);
+
+  transition:
+    padding 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.projects-section .project-item:hover {
+  padding-left: 18px;
+  padding-right: 18px;
+
+  background: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================
+   NUMBER
+========================================= */
+
+.projects-section .project-number {
+  padding-top: 4px;
+
+  color: #9b9b95;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+}
+
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.projects-section .project-content {
+  display: grid;
+
+  grid-template-columns:
+    minmax(180px, 0.35fr)
+    minmax(280px, 1fr)
+    minmax(180px, 0.55fr);
+
+  column-gap: 50px;
+  row-gap: 18px;
+
+  align-items: start;
+}
+
+
+/* =========================================
+   PERIOD
+========================================= */
+
+.projects-section .project-meta {
+  grid-column: 1;
+  grid-row: 1;
+
+  padding-top: 6px;
+}
+
+.projects-section .project-meta span {
+  display: inline-block;
+
+  color: #8c8c86;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.04em;
+}
+
+
+/* =========================================
+   TITLE
+========================================= */
+
+.projects-section .project-content h3 {
+  grid-column: 2;
+  grid-row: 1;
+
+  margin: 0;
+
+  color: var(--text, #161616);
+
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 800;
+  line-height: 1.25;
+
+  letter-spacing: -0.045em;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.projects-section .project-description {
+  grid-column: 2;
+  grid-row: 2;
+
+  max-width: 540px;
+
+  margin: 0;
+
+  color: #666660;
+
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+
+/* =========================================
+   RESULT
+========================================= */
+
+.projects-section .project-result {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+
+  position: relative;
+
+  padding-left: 20px;
+}
+
+.projects-section .project-result::before {
+  content: "";
+
+  position: absolute;
+
+  top: 2px;
+  bottom: 2px;
+  left: 0;
+
+  width: 1px;
+
+  background: var(--line, #d9d9d4);
+}
+
+.projects-section .project-result span {
+  display: block;
+
+  margin-bottom: 12px;
+
+  color: #9ba600;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+}
+
+.projects-section .project-result p {
+  margin: 0;
+
+  color: #4f4f4a;
+
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   TECH STACK
+========================================= */
+
+.projects-section .project-content .tag-list {
+  grid-column: 2 / span 2;
+  grid-row: 3;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 8px;
+}
+
+.projects-section .project-content .tag-list span {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 28px;
+
+  padding: 0 11px;
+
+  border: 1px solid #d5d5d0;
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  color: #686862;
+
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.projects-section .project-item:hover .tag-list span {
+  border-color: #c7c7c1;
+  background: #ffffff;
+  color: var(--text, #161616);
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .projects-section {
+    padding: 110px 0 120px;
+  }
+
+  .projects-section .projects-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+
+    margin-bottom: 60px;
+  }
+
+  .projects-section .projects-intro {
+    align-self: auto;
+  }
+
+  .projects-section .project-item {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+
+  .projects-section .project-content {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 35px;
+  }
+
+  .projects-section .project-meta {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .projects-section .project-content h3 {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .projects-section .project-description {
+    grid-column: 1;
+    grid-row: 3;
+  }
+
+  .projects-section .project-result {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  .projects-section .project-content .tag-list {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  .projects-section {
+    padding: 90px 0 100px;
+  }
+
+  .projects-section .projects-heading {
+    width: calc(100% - 40px);
+
+    padding: 0;
+    margin-bottom: 50px;
+  }
+
+  .projects-section .projects-heading h2 {
+    font-size: 34px;
+  }
+
+  .projects-section .projects-intro {
+    font-size: 13px;
+  }
+
+  .projects-section .projects-list {
+    width: calc(100% - 40px);
+  }
+
+  .projects-section .project-item {
+    display: block;
+
+    min-height: auto;
+
+    padding: 34px 0;
+  }
+
+  .projects-section .project-item:hover {
+    padding-left: 0;
+    padding-right: 0;
+
+    background: transparent;
+  }
+
+  .projects-section .project-number {
+    margin-bottom: 22px;
+  }
+
+  .projects-section .project-content {
+    display: block;
+  }
+
+  .projects-section .project-meta {
+    margin-bottom: 10px;
+  }
+
+  .projects-section .project-content h3 {
+    margin-bottom: 16px;
+
+    font-size: 24px;
+  }
+
+  .projects-section .project-description {
+    margin-bottom: 25px;
+
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .projects-section .project-result {
+    margin-bottom: 25px;
+    padding-left: 16px;
+  }
+
+  .projects-section .project-content .tag-list {
+    margin-top: 0;
   }
 }

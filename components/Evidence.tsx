@@ -1,92 +1,72 @@
-export default function Evidence() {
+import { projects } from "@/data/portfolio";
+
+export default function Projects() {
   return (
     <section
+      className="projects-section"
       id="projects"
-      className="section"
     >
       <div className="section">
-        <div className="evidence-layout">
+        <div className="projects-heading">
           <div>
             <p className="eyebrow">
-              02 / EVIDENCE
+              02 / PROJECTS
             </p>
 
             <h2>
-              실제로 만든 것에서
+              실제로 만들고
               <br />
-              근거를 찾습니다.
+              운영한 프로젝트입니다.
             </h2>
           </div>
 
-          <article className="evidence-card">
-            <div className="evidence-top">
-              <span>PUBLIC EVIDENCE</span>
-              <span>01</span>
-            </div>
+          <p className="projects-intro">
+            관리자 시스템과 데이터 시각화,
+            <br />
+            콘텐츠 관리 기능 등을 중심으로
+            <br />
+            실제 업무에 필요한 화면을 개발했습니다.
+          </p>
+        </div>
 
-            <div className="dashboard-preview">
-              <div className="preview-header">
-                <span>Dashboard</span>
-                <span>2024</span>
+        <div className="projects-list">
+          {projects.map((project) => (
+            <article
+              className="project-item"
+              key={project.number}
+            >
+              <div className="project-number">
+                {project.number}
               </div>
 
-              <div className="chart-area">
-                <div className="chart-line line-one" />
-                <div className="chart-line line-two" />
-                <div className="chart-line line-three" />
+              <div className="project-content">
+                <div className="project-meta">
+                  <span>{project.period}</span>
+                </div>
 
-                <div className="chart-bars">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
+                <h3>
+                  {project.title}
+                </h3>
+
+                <p className="project-description">
+                  {project.description}
+                </p>
+
+                <div className="project-result">
+                  <span>RESULT</span>
+                  <p>{project.result}</p>
+                </div>
+
+                <div className="tag-list">
+                  {project.stack.map((tech) => (
+                    <span key={tech}>
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              <div className="preview-stats">
-                <div>
-                  <span>Total</span>
-                  <strong>1,284</strong>
-                </div>
-
-                <div>
-                  <span>Completed</span>
-                  <strong>942</strong>
-                </div>
-
-                <div>
-                  <span>Rate</span>
-                  <strong>73.4%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="evidence-info">
-              <p className="evidence-category">
-                PROJECT / DASHBOARD
-              </p>
-
-              <h3>
-                개인회생 개시결정 대시보드
-              </h3>
-
-              <p>
-                실제 업무 데이터를 기반으로 주요
-                지표를 시각화하고 관리자가 필요한
-                정보를 빠르게 확인할 수 있도록
-                구성한 관리자용 대시보드입니다.
-              </p>
-
-              <div className="tag-list">
-                <span>React</span>
-                <span>ECharts</span>
-                <span>Highcharts</span>
-                <span>REST API</span>
-              </div>
-            </div>
-          </article>
+            </article>
+          ))}
         </div>
       </div>
     </section>
