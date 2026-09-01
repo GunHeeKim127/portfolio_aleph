@@ -65,7 +65,7 @@ export const evidence = [
     result:
       "관찰하고 수정하는 과정을 반복하면서 하나의 결과물을 완성했습니다.",
     type: "image",
-    image: "/images/drawing.png",
+    image: "/images/tabi_dragon.png",
     imageAlt: "직접 그린 그림",
   },
 
