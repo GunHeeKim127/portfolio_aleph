@@ -12,6 +12,7 @@ export const strengths = [
     result:
       "필요한 정보를 빠르게 파악할 수 있도록 화면 구조를 단순화하고 반복되는 UI를 컴포넌트화했습니다.",
     evidence: "관리자 시스템 · 대시보드",
+    evidenceLink: "#evidence-dashboard",
   },
 
   {
@@ -23,8 +24,9 @@ export const strengths = [
     action:
       "정보처리기사 필기 시험을 목표로 과목별 핵심 개념을 정리하고 기출문제를 반복해서 풀면서 부족한 내용을 다시 학습했습니다.",
     result:
-      "실제 필기 시험까지 준비를 완료했고, 시험 후 가채점을 통해 합격 여부를 직접 확인했습니다.",
-    evidence: "정보처리기사 필기 시험 준비 · 가채점 결과",
+      "실제 필기 시험까지 준비를 완료했고 시험 후 가채점을 통해 결과를 직접 확인했습니다.",
+    evidence: "정보처리기사 필기 시험 준비",
+    evidenceLink: "#evidence-certificate",
   },
 
   {
@@ -36,22 +38,48 @@ export const strengths = [
     action:
       "전체 형태를 먼저 잡은 뒤 세부적인 비율과 선을 비교하면서 부족한 부분을 반복해서 수정했습니다.",
     result:
-      "한 번에 완성하려 하기보다 관찰하고 수정하는 과정을 반복하면서 결과물을 완성하는 습관을 만들었습니다.",
+      "관찰하고 수정하는 과정을 반복하면서 하나의 결과물을 완성하는 습관을 만들었습니다.",
     evidence: "개인 그림 작업",
-    image: "/images/drawing.jpg",
+    evidenceLink: "#drawing-evidence",
+  },
+];
+
+export const evidence = [
+  {
+    number: "01",
+    category: "CERTIFICATE / STUDY",
+    title: "정보처리기사 필기 시험 준비",
+    description:
+      "정보처리기사 필기 시험을 목표로 과목별 핵심 개념과 기출문제를 정리하고 부족한 부분을 반복해서 학습했습니다.",
+    result:
+      "필기 시험에 응시하고 시험 후 가채점을 통해 합격 여부를 직접 확인했습니다.",
+    type: "text",
   },
 
   {
-    number: "04",
-    title: "반복되는 작업을 더 간단하게 만듭니다",
-    keyword: "WORKFLOW IMPROVEMENT",
-    situation:
-      "업무 과정에서 데이터를 확인하고 정리하거나 반복적으로 다운로드해야 하는 작업이 있었습니다.",
-    action:
-      "반복되는 작업을 화면에서 처리할 수 있도록 필요한 기능을 정리하고 데이터 조회 및 다운로드 기능을 구현했습니다.",
+    number: "02",
+    category: "HOBBY / DRAWING",
+    title: "개인 그림 작업",
+    description:
+      "취미로 그림을 그리면서 전체적인 형태를 먼저 잡고 세부적인 부분을 반복해서 수정하며 완성도를 높였습니다.",
     result:
-      "반복적인 데이터 정리와 다운로드 작업을 화면에서 처리할 수 있는 형태로 개선했습니다.",
-    evidence: "관리자 페이지 · 데이터 다운로드 기능",
+      "관찰하고 수정하는 과정을 반복하면서 하나의 결과물을 완성했습니다.",
+    type: "image",
+    image: "/images/drawing.jpg",
+    imageAlt: "직접 그린 그림",
+  },
+
+  {
+    number: "03",
+    category: "PROJECT / DASHBOARD",
+    title: "개인회생 개시결정 대시보드",
+    description:
+      "관리자가 주요 업무 데이터를 빠르게 확인할 수 있도록 차트와 지표 중심의 관리자 화면을 구현했습니다.",
+    result:
+      "주요 정보를 한 화면에서 확인할 수 있도록 구성하고 반복되는 UI를 컴포넌트화했습니다.",
+    type: "project",
+    projectLink: "#projects",
+    tags: ["React", "ECharts", "Highcharts", "REST API"],
   },
 ];
 
