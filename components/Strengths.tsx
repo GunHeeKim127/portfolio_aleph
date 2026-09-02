@@ -24,14 +24,14 @@ export default function Strengths() {
           </p>
 
           <h2>
-            말보다 작업으로 보여드립니다.
+            철저함으로 배우고, 집요함으로 개선하고, 용기로 도전합니다.
           </h2>
         </div>
 
         <p>
-          제가 잘한다고 생각하는 것을
+          체계적인 학습과 세부적인 개선, 그리고 새로운 분야에 대한
           <br />
-          상황 · 행동 · 결과로 정리했습니다.
+          용감한 도전이 제 개발 철학의 핵심입니다.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export default function Strengths() {
                   <div className="evidence-link">
                     <span>공개 가능한 근거</span>
 
-                    <a href="#evidence">
+                    <a href={strength.evidenceLink}>
                       {strength.evidence} →
                     </a>
                   </div>

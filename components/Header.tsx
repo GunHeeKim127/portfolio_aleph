@@ -1,4 +1,6 @@
-const menus = [
+import { Menu } from "@/types/portfolio";
+
+export const menus: Menu = [
   {
     label: "소개",
     href: "#top",

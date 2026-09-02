@@ -32,7 +32,7 @@ export default function Process() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">
-              04 / PROCESS
+              03 / PROCESS
             </p>
 
             <h2>

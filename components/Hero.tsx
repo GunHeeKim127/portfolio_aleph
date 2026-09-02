@@ -1,3 +1,5 @@
+import { menus } from "@/components/Header";
+
 export default function Hero() {
   return (
     <section className="hero section" id="top">
@@ -19,19 +21,11 @@ export default function Hero() {
         </p>
 
         <div className="hero-actions">
-          <a
-            href="#projects"
-            className="primary-button"
-          >
-            프로젝트 보기
-          </a>
-
-          <a
-            href="#verification"
-            className="secondary-button"
-          >
-            검증 안내서
-          </a>
+          {menus.map((menu) => (
+            <a key={menu.href} href={menu.href}>
+              {menu.label}
+            </a>
+          ))}
         </div>
       </div>
 

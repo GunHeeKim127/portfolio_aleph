@@ -6,6 +6,20 @@ export type Strength = {
   action: string;
   result: string;
   evidence: string;
+  evidenceLink?: string;
+};
+
+export type Evidence = {
+  number: string;
+  category: string;
+  title: string;
+  description: string;
+  type: "text" | "image" | "project";
+  result: string;
+  image?: string;
+  imageAlt?: string;
+  tags?: string[];
+  projectLink?: string;
 };
 
 export type Project = {
@@ -22,3 +36,8 @@ export type BugFix = {
   before: string;
   after: string;
 };
+
+export type Menu = {
+    label: string;
+    href: string;
+}[]

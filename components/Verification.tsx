@@ -36,7 +36,7 @@ export default function Verification() {
       <div className="verification-header">
         <div>
           <p className="eyebrow">
-            05 / VERIFICATION
+            04 / VERIFICATION
           </p>
 
           <h2>

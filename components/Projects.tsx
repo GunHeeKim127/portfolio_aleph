@@ -1,4 +1,4 @@
-export default function Evidence() {
+export default function Projects() {
   return (
     <section
       className="evidence-section"

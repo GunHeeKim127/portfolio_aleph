@@ -19,7 +19,7 @@ export default function Home() {
         <ProofStrip />
         <Strengths />
         <Evidence />
-        <Projects />
+        {/* <Projects /> */}
         <Process />
         <Verification />
         <FinalCTA />

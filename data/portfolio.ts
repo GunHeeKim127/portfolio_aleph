@@ -1,46 +1,51 @@
-import type { BugFix, Project, Strength } from "@/types/portfolio";
+import type { BugFix, Evidence, Project, Strength } from "@/types/portfolio";
 
 export const strengths = [
+  
   {
     number: "01",
-    title: "복잡한 정보를 구조화합니다",
-    keyword: "INFORMATION ARCHITECTURE",
-    situation:
-      "관리자 시스템에서 많은 업무 정보와 상태를 한 화면에서 확인해야 하는 상황이 있었습니다.",
-    action:
-      "사용자가 실제로 확인해야 하는 정보를 우선순위에 따라 나누고, 재사용 가능한 UI와 상태 관리 구조를 설계했습니다.",
-    result:
-      "필요한 정보를 빠르게 파악할 수 있도록 화면 구조를 단순화하고 반복되는 UI를 컴포넌트화했습니다.",
-    evidence: "관리자 시스템 · 대시보드",
-    evidenceLink: "#evidence-dashboard",
-  },
-
-  {
-    number: "02",
     title: "목표를 정하고 끝까지 확인합니다",
     keyword: "SELF-DIRECTED LEARNING",
     situation:
-      "웹 개발 경험을 바탕으로 IT 전반의 기본 지식을 체계적으로 정리할 필요가 있었습니다.",
+    "웹 개발 경험을 바탕으로 IT 전반의 기본 지식을 체계적으로 정리할 필요가 있었습니다.",
     action:
-      "정보처리기사 필기 시험을 목표로 과목별 핵심 개념을 정리하고 기출문제를 반복해서 풀면서 부족한 내용을 다시 학습했습니다.",
+    "정보처리기사 필기 시험을 목표로 과목별 핵심 개념을 정리하고 기출문제를 반복해서 풀면서 부족한 내용을 다시 학습했습니다.",
     result:
-      "실제 필기 시험까지 준비를 완료했고 시험 후 가채점을 통해 결과를 직접 확인했습니다.",
+    "실제 필기 시험까지 준비를 완료했고 시험 후 가채점을 통해 결과를 직접 확인했습니다.",
     evidence: "정보처리기사 필기 시험 준비",
     evidenceLink: "#evidence-certificate",
   },
+  
+  {
+  number: "02",
+  title: "반복해서 관찰하고 완성도를 높입니다",
+  keyword: "ITERATIVE IMPROVEMENT",
+  situation:
+    "취미로 그림을 그리면서 처음부터 완성된 결과를 만들기보다 전체적인 형태와 균형을 확인한 뒤 부족한 부분을 찾아 수정해야 하는 상황이 있었습니다.",
+  action:
+    "전체적인 형태를 먼저 잡은 뒤 세부적인 부분을 하나씩 확인하고, 어색하거나 부족하다고 느껴지는 부분을 반복해서 수정했습니다. 완성된 결과만 보는 것이 아니라 작업 과정에서 계속 결과를 확인하며 개선했습니다.",
+  result:
+    "한 번에 완성하려 하기보다 결과를 직접 확인하고 부족한 부분을 수정하는 과정을 반복하면서 하나의 그림을 완성했습니다. 이를 통해 작은 부분을 계속 개선하며 결과물의 완성도를 높이는 습관을 만들었습니다.",
+  evidence: "개인 그림 작업",
+  evidenceLink: "#drawing-evidence",
+},
 
   {
-    number: "03",
-    title: "작은 차이를 관찰하고 반복해서 다듬습니다",
-    keyword: "OBSERVATION & ITERATION",
-    situation:
-      "취미로 그림을 그리면서 원하는 형태와 실제 결과 사이의 차이를 줄여야 하는 상황이 있었습니다.",
-    action:
-      "전체 형태를 먼저 잡은 뒤 세부적인 비율과 선을 비교하면서 부족한 부분을 반복해서 수정했습니다.",
-    result:
-      "관찰하고 수정하는 과정을 반복하면서 하나의 결과물을 완성하는 습관을 만들었습니다.",
-    evidence: "개인 그림 작업",
-    evidenceLink: "#drawing-evidence",
+  number: "03",
+  title: "새로운 분야에 도전하는 것을 좋아합니다",
+  keyword: "CONTINUOUS LEARNING",
+
+  situation:
+    "하나의 기술에만 머무르기보다 새로운 분야를 직접 경험하며 제가 할 수 있는 일의 범위를 넓혀왔습니다. 임베디드 개발을 시작으로 웹 개발을 경험했고, 현재는 네트워크와 인프라를 학습하며 AI·보안 분야까지 관심을 넓히고 있습니다.",
+
+  action:
+    "임베디드 과정에서는 C/C++, 센서, SPI 통신 등을 학습하고 프로젝트를 진행했습니다. 이후 React와 Next.js를 활용해 웹 서비스를 개발했고, 현재는 라우터와 스위치 등을 직접 구성하며 네트워크와 인프라를 학습하고 있습니다. 최근에는 AI와 보안 분야까지 학습 범위를 확장하고 있습니다.",
+
+  result:
+    "서로 다른 분야를 직접 경험하면서 새로운 기술을 접했을 때 필요한 개념을 스스로 찾아 학습하고 직접 실습하는 방법을 익혔습니다. 익숙한 기술에 머무르기보다 새로운 분야에 도전하며 기술의 범위를 넓혀가는 것이 저의 강점이 되었습니다.",
+
+  evidence:
+    "임베디드 · 웹 개발 · 네트워크 · AI·보안 학습",
   },
 ];
 
@@ -55,72 +60,29 @@ export const evidence = [
       "필기 시험에 응시하고 시험 후 가채점을 통해 합격 여부를 직접 확인했습니다.",
     type: "text",
   },
-
   {
     number: "02",
-    category: "HOBBY / DRAWING",
-    title: "개인 그림 작업",
+    category: "ARTWORK / DRAWING",
+    title: "반복해서 관찰하고 완성도를 높입니다",
     description:
-      "취미로 그림을 그리면서 전체적인 형태를 먼저 잡고 세부적인 부분을 반복해서 수정하며 완성도를 높였습니다.",
-    result:
-      "관찰하고 수정하는 과정을 반복하면서 하나의 결과물을 완성했습니다.",
+      "취미로 그림을 그리면서 전체적인 형태와 균형을 확인한 뒤 세부적인 부분을 반복해서 수정하며 완성도를 높였습니다.",
     type: "image",
     image: "/images/tabi_dragon.png",
-    imageAlt: "직접 그린 그림",
+    imageAlt: "개인 그림 작업 예시",
+    result: "반복적인 관찰과 수정을 통해 하나의 작품을 완성했으며, 이 습관이 개발 업무에도 적용되었습니다.",
   },
-
   {
     number: "03",
-    category: "PROJECT / DASHBOARD",
-    title: "개인회생 개시결정 대시보드",
+    category: "TECH LEARNING / PRACTICE",
+    title: "새로운 분야에 도전하는 것을 좋아합니다",
     description:
-      "관리자가 주요 업무 데이터를 빠르게 확인할 수 있도록 차트와 지표 중심의 관리자 화면을 구현했습니다.",
-    result:
-      "주요 정보를 한 화면에서 확인할 수 있도록 구성하고 반복되는 UI를 컴포넌트화했습니다.",
+      "임베디드 개발을 시작으로 웹 개발, 네트워크, AI와 보안 등 다양한 분야를 직접 경험하며 기술의 범위를 넓혀왔습니다.",
     type: "project",
-    projectLink: "#projects",
-    tags: ["React", "ECharts", "Highcharts", "REST API"],
+    tags: ["Embedded", "Web Development", "Network", "AI & Security"],
+    projectLink: "#",
+    result: "서로 다른 분야를 경험하면서 새로운 기술을 빠르게 습득하고 문제를 다각도에서 바라보는 능력을 갖추었습니다.",
   },
-];
-
-export const projects: Project[] = [
-  {
-    number: "01",
-    period: "2023.04 — 2023.12",
-    title: "개인회생 개시결정 대시보드",
-    description:
-      "관리자가 개인회생 관련 주요 데이터를 빠르게 확인할 수 있도록 차트와 지표 중심의 대시보드를 구현했습니다.",
-    stack: ["React", "ECharts", "Highcharts"],
-    result: "업무 보고 준비 과정에서 반복적으로 발생하던 작업을 줄이는 데 기여",
-  },
-  {
-    number: "02",
-    period: "2023.12 — 2024.06",
-    title: "광고문의 현황 페이지",
-    description:
-      "광고를 통해 유입되는 문의 데이터를 확인하고 관리할 수 있는 관리자 화면을 구축했습니다.",
-    stack: ["React", "Recoil", "REST API"],
-    result: "문의 상태와 유입 정보를 한 화면에서 확인할 수 있도록 구성",
-  },
-  {
-    number: "03",
-    period: "2024.06 — 2024.12",
-    title: "문의유입 총괄 페이지",
-    description:
-      "문의 유입 데이터를 관리하고 필요한 데이터를 엑셀로 내려받을 수 있는 기능을 구현했습니다.",
-    stack: ["React", "TypeScript", "ExcelJS"],
-    result: "반복적인 데이터 정리 및 다운로드 업무를 화면에서 처리",
-  },
-  {
-    number: "04",
-    period: "2024.11 — 2024.12",
-    title: "콘텐츠 관리자 페이지",
-    description:
-      "개발자가 아닌 사용자도 콘텐츠를 직접 관리할 수 있도록 CMS 형태의 관리자 페이지를 구현했습니다.",
-    stack: ["React", "Editor.js", "TypeScript"],
-    result: "콘텐츠 작성 및 수정 과정을 관리자 화면에서 직접 처리",
-  },
-];
+] as const satisfies readonly Evidence[];
 
 export const bugFixes: BugFix[] = [
   {

@@ -9,7 +9,7 @@ export default function Evidence() {
     >
       <div className="section">
         <div className="evidence-heading">
-          <p className="eyebrow">03 / EVIDENCE</p>
+          <p className="eyebrow">02 / EVIDENCE</p>
 
           <h2 id="evidence-title">
             내가 한 일을
@@ -49,7 +49,7 @@ export default function Evidence() {
 
                 <p>{item.description}</p>
 
-                {item.type === "image" && item.image && (
+                {item.type === "image" && (
                   <div className="drawing-preview">
                     <img
                       src={item.image}
