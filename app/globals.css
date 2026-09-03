@@ -417,6 +417,16 @@ button {
   font-weight: 800;
 }
 
+.drawing-preview-fallback {
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  padding: 24px;
+  border: 1px solid #777;
+  color: #f5f5f5;
+  text-align: center;
+}
+
 .dashboard-preview {
   margin-top: 22px;
   padding: 22px;
@@ -1976,4 +1986,92 @@ footer p {
   .drawing-preview {
     margin-top: 24px;
   }
+}
+/* WCAG 대비 보정: 일반 텍스트 4.5:1 이상 */
+
+:root {
+  --foreground: #151515;
+  --muted: #555555;
+  --dark-muted: #bdbdbd;
+}
+
+/* 밝은 배경 */
+.eyebrow,
+.section-heading > p,
+.verification-header > p,
+.topbar nav a,
+.projects-intro,
+.project-main > p:not(.project-period),
+.strength-detail p,
+.process-step p,
+.verify-card p,
+.bug-item p,
+.ai-lines p,
+footer span,
+footer p {
+  color: #555555;
+}
+
+.hero h1 span,
+.strength-number,
+.strength-keyword,
+.strength-detail span,
+.project-index,
+.project-period,
+.project-result span,
+.process-step span,
+.verify-number,
+.bug-item > span {
+  color: #666666;
+}
+
+/* 어두운 배경 */
+.scope-card h2,
+.proof-strip p,
+.final-section p:not(.eyebrow),
+.evidence-info > p:not(.evidence-category),
+.evidence-category,
+.evidence-top,
+.evidence-result span {
+  color: #bdbdbd;
+}
+
+.scope-grid span {
+  color: #b0b0b0;
+}
+
+.final-section .eyebrow {
+  color: #bdbdbd;
+}
+
+.evidence-section .eyebrow {
+  color: #b7ff00;
+}
+
+.evidence-heading .eyebrow,
+.evidence-info h3,
+.evidence-content h3,
+.evidence-result strong {
+  color: #f5f5f2;
+}
+
+.evidence-description,
+.evidence-content > p {
+  color: #bdbdbd;
+}
+
+.evidence-number {
+  color: #b7ff00;
+}
+
+.evidence-tags span {
+  color: #d0d0d0;
+}
+
+.evidence-project-link {
+  color: #f5f5f2;
+}
+
+.evidence-project-link:hover {
+  color: #b7ff00;
 }

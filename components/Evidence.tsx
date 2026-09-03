@@ -1,6 +1,20 @@
+"use client";
 import { evidence } from "@/data/portfolio";
+import { useState } from "react";
 
 export default function Evidence() {
+    const [failedImages, setFailedImages] = useState<Set<string>>(
+    new Set(),
+  );
+
+  const handleImageError = (imagePath: string) => {
+    setFailedImages((current) => {
+      const next = new Set(current);
+      next.add(imagePath);
+      return next;
+    });
+  };
+  
   return (
     <section
       className="evidence-section"
@@ -49,14 +63,25 @@ export default function Evidence() {
 
                 <p>{item.description}</p>
 
-                {item.type === "image" && (
-                  <div className="drawing-preview">
-                    <img
-                      src={item.image}
-                      alt={item.imageAlt ?? ""}
-                    />
-                  </div>
-                )}
+                {item.type === "image" &&
+                  (failedImages.has(item.image) ? (
+                    <div
+                      className="drawing-preview-fallback"
+                      role="img"
+                      aria-label={`${item.title} 이미지를 불러오지 못했습니다.`}
+                    >
+                      이미지를 불러오지 못했습니다.
+                    </div>
+                  ) : (
+                    <div className="drawing-preview">
+                      <img
+                        src={item.image}
+                        alt={item.imageAlt ?? ""}
+                        onError={() => handleImageError(item.image)}
+                      />
+                    </div>
+                  ))}
+
 
                 {item.type === "project" && item.tags && (
                   <div className="evidence-tags">
