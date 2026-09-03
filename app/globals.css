@@ -630,6 +630,7 @@ button {
   padding: 30px;
   border-top: 1px solid #ccc;
   border-left: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
 }
 
 .process-step:last-child {

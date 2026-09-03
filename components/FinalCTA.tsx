@@ -3,19 +3,19 @@ export default function FinalCTA() {
     <section className="final-section">
       <div className="section">
         <p className="eyebrow">
-          END OF PAGE
+          BEYOND THE RESULT
         </p>
 
         <h2>
-          보여주는 것보다
+          배우고, 시도하고,
           <br />
-          <span>증명할 수 있는 것</span>을 남깁니다.
+          <span>끝까지 개선합니다.</span>
         </h2>
 
         <p>
-          React · Next.js · TypeScript 기반의
+          시험 준비부터 그림 작업과 새로운 기술 학습까지,
           <br />
-          실제 업무 경험과 작업 방식을 확인할 수 있습니다.
+          직접 경험하고 확인하며 성장해온 과정을 담았습니다.
         </p>
 
         <a

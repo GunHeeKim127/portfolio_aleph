@@ -20,8 +20,8 @@ export default function Home() {
         <Strengths />
         <Evidence />
         {/* <Projects /> */}
-        <Process />
-        <Verification />
+        {/* <Process /> */}
+        {/* <Verification /> */}
         <FinalCTA />
       </main>
 

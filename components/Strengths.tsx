@@ -95,14 +95,14 @@ export default function Strengths() {
                     <span>결과</span>
                     <p>{strength.result}</p>
                   </div>
-
+                {strength.evidence && strength.evidenceLink && (
                   <div className="evidence-link">
                     <span>공개 가능한 근거</span>
 
                     <a href={strength.evidenceLink}>
                       {strength.evidence} →
                     </a>
-                  </div>
+                  </div>)}
                 </div>
               )}
             </article>

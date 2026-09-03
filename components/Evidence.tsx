@@ -74,15 +74,15 @@ export default function Evidence() {
                   </strong>
                 </div>
 
-                {item.type === "project" &&
+                {/* {item.type === "project" &&
                   item.projectLink && (
                     <a
                       href={item.projectLink}
                       className="evidence-project-link"
                     >
-                      프로젝트 내용 확인 →
+      
                     </a>
-                  )}
+                  )} */}
               </div>
             </article>
           ))}

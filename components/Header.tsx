@@ -10,21 +10,13 @@ export const menus: Menu = [
     href: "#strengths",
   },
   {
-    label: "프로젝트",
-    href: "#projects",
+    label: "결과",
+    href: "#evidence",
   },
-  {
-    label: "개선 기록",
-    href: "#defects",
-  },
-  {
-    label: "검증",
-    href: "#verification",
-  },
-  {
-    label: "AI 기록",
-    href: "#ai-log",
-  },
+  // {
+  //   label: "검증",
+  //   href: "#verification",
+  // },
 ];
 
 export default function Header() {
