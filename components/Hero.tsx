@@ -52,9 +52,9 @@ export default function Hero() {
         <div className="scope-grid">
           <div>
             <span>공개</span>
-            <strong>프로젝트</strong>
-            <strong>기술 스택</strong>
-            <strong>작업 방식</strong>
+            <strong>소개</strong>
+            <strong>강점</strong>
+            <strong>결과</strong>
           </div>
 
           <div>
