@@ -79,7 +79,7 @@ export const evidence = [
       "임베디드 개발을 시작으로 웹 개발, 네트워크, AI와 보안 등 다양한 분야를 직접 경험하며 기술의 범위를 넓혀왔습니다.",
     type: "project",
     tags: ["Embedded", "Web Development", "Network", "AI & Security"],
-    projectLink: "#",
+    // projectLink: "#",
     result: "서로 다른 분야를 경험하면서 새로운 기술을 빠르게 습득하고 문제를 다각도에서 바라보는 능력을 갖추었습니다.",
   },
 ] as const satisfies readonly Evidence[];
