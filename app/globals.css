@@ -8,6 +8,7 @@
   --dark-muted: #a7a7a0;
   --accent: #d7ff4f;
   --max-width: 1240px;
+  --header-offset: 40px;
 }
 
 * {
@@ -15,6 +16,7 @@
 }
 
 html {
+  scroll-padding-top: var(--header-offset);
   scroll-behavior: smooth;
 }
 
@@ -230,13 +232,13 @@ button {
   padding: 0 max(24px, calc((100vw - var(--max-width)) / 2));
 }
 
-.proof-strip > div {
+.proof-strip>div {
   min-height: 150px;
   padding: 30px 28px;
   border-left: 1px solid #363636;
 }
 
-.proof-strip > div:last-child {
+.proof-strip>div:last-child {
   border-right: 1px solid #363636;
 }
 
@@ -279,8 +281,8 @@ button {
   letter-spacing: -0.06em;
 }
 
-.section-heading > p,
-.verification-header > p {
+.section-heading>p,
+.verification-header>p {
   margin: 0;
   color: #777;
   font-size: 13px;
@@ -545,7 +547,7 @@ button {
   font-size: 25px;
 }
 
-.evidence-info > p:not(.evidence-category) {
+.evidence-info>p:not(.evidence-category) {
   max-width: 600px;
   margin: 15px 0;
   color: #aaa;
@@ -605,7 +607,7 @@ button {
   font-size: 24px;
 }
 
-.project-main > p:not(.project-period) {
+.project-main>p:not(.project-period) {
   max-width: 620px;
   margin: 12px 0 20px;
   color: #666;
@@ -731,7 +733,7 @@ button {
   border-bottom: 1px solid var(--line);
 }
 
-.bug-item > span {
+.bug-item>span {
   color: #999;
   font-size: 10px;
   font-weight: 800;
@@ -829,7 +831,11 @@ footer p {
   color: #777;
   font-size: 10px;
 }
-
+#evidence-certificate,
+#drawing-evidence,
+#evidence-dashboard {
+  scroll-margin-top: calc(var(--header-offset) + 16px);
+}
 @media (max-width: 1000px) {
   .hero {
     grid-template-columns: 1fr;
@@ -870,6 +876,7 @@ footer p {
 }
 
 @media (max-width: 700px) {
+
   .topbar,
   .section,
   footer {
@@ -908,8 +915,8 @@ footer p {
     margin-bottom: 35px;
   }
 
-  .section-heading > p,
-  .verification-header > p {
+  .section-heading>p,
+  .verification-header>p {
     margin-top: 20px;
     text-align: left;
   }
@@ -964,7 +971,7 @@ footer p {
     border-right: 1px solid var(--line);
   }
 
-  .verify-card + .verify-card {
+  .verify-card+.verify-card {
     border-top: 1px solid var(--line);
   }
 
@@ -988,6 +995,7 @@ footer p {
     flex-direction: column;
   }
 }
+
 /* =========================================
    HEADER
    Header.tsx 전용
@@ -1216,6 +1224,16 @@ footer p {
     font-size: 11px;
   }
 }
+@media (max-width: 900px) {
+  :root {
+    --header-offset: 72px;
+  }
+}
+@media (max-width: 680px) {
+  :root {
+    --header-offset: 68px;
+  }
+}
 /* =========================================
    PROJECTS
    Projects.tsx 전용
@@ -1337,9 +1355,7 @@ footer p {
   display: grid;
 
   grid-template-columns:
-    minmax(180px, 0.35fr)
-    minmax(280px, 1fr)
-    minmax(180px, 0.55fr);
+    minmax(180px, 0.35fr) minmax(280px, 1fr) minmax(180px, 0.55fr);
 
   column-gap: 50px;
   row-gap: 18px;
@@ -1661,6 +1677,7 @@ footer p {
     margin-top: 0;
   }
 }
+
 /* =========================================================
    Evidence
    ========================================================= */
@@ -1788,7 +1805,7 @@ footer p {
   letter-spacing: -0.045em;
 }
 
-.evidence-content > p {
+.evidence-content>p {
   margin: 0;
 
   color: #bdbdbd;
@@ -1974,7 +1991,7 @@ footer p {
     font-size: 25px;
   }
 
-  .evidence-content > p {
+  .evidence-content>p {
     font-size: 14px;
   }
 
@@ -1987,6 +2004,7 @@ footer p {
     margin-top: 24px;
   }
 }
+
 /* WCAG 대비 보정: 일반 텍스트 4.5:1 이상 */
 
 :root {
@@ -1997,11 +2015,11 @@ footer p {
 
 /* 밝은 배경 */
 .eyebrow,
-.section-heading > p,
-.verification-header > p,
+.section-heading>p,
+.verification-header>p,
 .topbar nav a,
 .projects-intro,
-.project-main > p:not(.project-period),
+.project-main>p:not(.project-period),
 .strength-detail p,
 .process-step p,
 .verify-card p,
@@ -2021,7 +2039,7 @@ footer p {
 .project-result span,
 .process-step span,
 .verify-number,
-.bug-item > span {
+.bug-item>span {
   color: #666666;
 }
 
@@ -2029,7 +2047,7 @@ footer p {
 .scope-card h2,
 .proof-strip p,
 .final-section p:not(.eyebrow),
-.evidence-info > p:not(.evidence-category),
+.evidence-info>p:not(.evidence-category),
 .evidence-category,
 .evidence-top,
 .evidence-result span {
@@ -2056,7 +2074,7 @@ footer p {
 }
 
 .evidence-description,
-.evidence-content > p {
+.evidence-content>p {
   color: #bdbdbd;
 }
 
