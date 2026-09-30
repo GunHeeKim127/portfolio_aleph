@@ -23,12 +23,24 @@ export type Evidence = {
 };
 
 export type Project = {
+  slug: string;
   number: string;
+  category: string;
   period: string;
   title: string;
+  summary: string;
   description: string;
   stack: string[];
   result: string;
+  role: string;
+  challenge: string;
+  approach: string[];
+  implementation: {
+    title: string;
+    description: string;
+  }[];
+  flow: string[];
+  outcome: string[];
 };
 
 export type BugFix = {

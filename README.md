@@ -34,3 +34,7 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## 소유자 Passkey 인증
+
+Node.js 22.13 이상이 필요합니다. Supabase SQL, 환경변수, Windows Hello 등록 및 배포 방법은 [설정 안내](docs/PASSKEY_SETUP.md)를 참고하세요.

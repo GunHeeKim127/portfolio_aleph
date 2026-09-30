@@ -1,4 +1,4 @@
-import { Menu } from "@/types/portfolio";
+import type { Menu } from "@/types/portfolio";
 
 export const menus: Menu = [
   {
@@ -12,6 +12,14 @@ export const menus: Menu = [
   {
     label: "결과",
     href: "#evidence",
+  },
+  {
+    label: "프로젝트",
+    href: "#projects",
+  },
+  {
+    label: "구현 기준",
+    href: "/requirements",
   },
   // {
   //   label: "검증",

@@ -4,8 +4,6 @@ import ProofStrip from "@/components/ProofStrip";
 import Strengths from "@/components/Strengths";
 import Evidence from "@/components/Evidence";
 import Projects from "@/components/Projects";
-import Process from "@/components/Process";
-import Verification from "@/components/Verification";
 import FinalCTA from "@/components/FinalCTA";
 import Footer from "@/components/Footer";
 
@@ -19,9 +17,7 @@ export default function Home() {
         <ProofStrip />
         <Strengths />
         <Evidence />
-        {/* <Projects /> */}
-        {/* <Process /> */}
-        {/* <Verification /> */}
+        <Projects />
         <FinalCTA />
       </main>
 

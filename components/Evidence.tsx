@@ -1,5 +1,6 @@
 "use client";
 import { evidence } from "@/data/portfolio";
+import Image from "next/image";
 import { useState } from "react";
 
 export default function Evidence() {
@@ -74,9 +75,12 @@ export default function Evidence() {
                     </div>
                   ) : (
                     <div className="drawing-preview">
-                      <img
+                      <Image
                         src={item.image}
                         alt={item.imageAlt ?? ""}
+                        width={750}
+                        height={1000}
+                        sizes="(max-width: 760px) calc(100vw - 80px), 620px"
                         onError={() => handleImageError(item.image)}
                       />
                     </div>

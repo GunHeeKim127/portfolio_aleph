@@ -1,93 +1,46 @@
+import Link from "next/link";
+import { projects } from "@/data/portfolio";
+
 export default function Projects() {
   return (
-    <section
-      className="evidence-section"
-      id="projects"
-    >
-      <div className="section">
-        <div className="evidence-layout">
-          <div>
-            <p className="eyebrow">
-              03 / EVIDENCE
-            </p>
-
-            <h2>
-              실제로 만든 것에서
-              <br />
-              근거를 찾습니다.
-            </h2>
-          </div>
-
-          <article className="evidence-card">
-            <div className="evidence-top">
-              <span>PUBLIC EVIDENCE</span>
-              <span>01</span>
-            </div>
-
-            <div className="dashboard-preview">
-              <div className="preview-header">
-                <span>Dashboard</span>
-                <span>2024</span>
-              </div>
-
-              <div className="chart-area">
-                <div className="chart-line line-one" />
-                <div className="chart-line line-two" />
-                <div className="chart-line line-three" />
-
-                <div className="chart-bars">
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                  <i />
-                </div>
-              </div>
-
-              <div className="preview-stats">
-                <div>
-                  <span>Total</span>
-                  <strong>1,284</strong>
-                </div>
-
-                <div>
-                  <span>Completed</span>
-                  <strong>942</strong>
-                </div>
-
-                <div>
-                  <span>Rate</span>
-                  <strong>73.4%</strong>
-                </div>
-              </div>
-            </div>
-
-            <div className="evidence-info">
-              <p className="evidence-category">
-                PROJECT / DASHBOARD
-              </p>
-
-              <h3>
-                개인회생 개시결정 대시보드
-              </h3>
-
-              <p>
-                실제 업무 데이터를 기반으로 주요
-                지표를 시각화하고 관리자가 필요한
-                정보를 빠르게 확인할 수 있도록
-                구성한 관리자용 대시보드입니다.
-              </p>
-
-              <div className="tag-list">
-                <span>React</span>
-                <span>ECharts</span>
-                <span>Highcharts</span>
-                <span>REST API</span>
-              </div>
-            </div>
-          </article>
+    <section className="projects-section" id="projects" aria-labelledby="projects-title">
+      <div className="projects-heading">
+        <div>
+          <p className="eyebrow">03 / SELECTED PROJECTS</p>
+          <h2 id="projects-title">문제를 구조로 풀어낸<br />프로젝트</h2>
         </div>
+        <p className="projects-intro">
+          결과 화면만 보여주기보다 어떤 문제를 발견했고,<br />
+          어떤 기준으로 구현했는지 함께 정리했습니다.
+        </p>
+      </div>
+
+      <div className="projects-list">
+        {projects.map((project) => (
+          <Link
+            key={project.slug}
+            href={`/projects/${project.slug}`}
+            className="project-link"
+            aria-label={`${project.title} 프로젝트 상세 보기`}
+          >
+            <article className="project-item">
+              <span className="project-number">{project.number}</span>
+              <div className="project-content">
+                <p className="project-meta">{project.category} · {project.period}</p>
+                <h3>{project.title}</h3>
+                <p className="project-description">{project.summary}</p>
+                <div className="project-result">
+                  <span>OUTCOME</span>
+                  <p>{project.result}</p>
+                </div>
+                <div className="tag-list" aria-label="사용 기술">
+                  {project.stack.map((technology) => <span key={technology}>{technology}</span>)}
+                </div>
+                <span className="project-more" aria-hidden="true">자세히 보기 <b>↗</b></span>
+              </div>
+            </article>
+          </Link>
+        ))}
       </div>
     </section>
   );

@@ -1,0 +1,23 @@
+.shell { width: min(100% - 40px, 640px); margin: 0 auto; padding: 72px 0; }
+.back { display: inline-block; margin-bottom: 40px; font-size: 14px; text-decoration: underline; }
+.card { padding: clamp(24px, 5vw, 48px); border: 1px solid var(--line); background: var(--card); border-radius: 18px; }
+.card h1 { margin: 12px 0 24px; font-size: clamp(30px, 5vw, 42px); letter-spacing: -0.05em; }
+.card p { line-height: 1.75; }
+.note { color: var(--muted); font-size: 14px; }
+.form { display: grid; gap: 18px; margin-top: 32px; }
+.label { display: grid; gap: 10px; font-size: 14px; font-weight: 700; }
+.label input { width: 100%; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; }
+.shell button { cursor: pointer; border: 0; }
+.shell button:disabled { opacity: .6; cursor: wait; }
+.shell a:focus-visible, .shell input:focus-visible { outline: 3px solid #6d7f00; outline-offset: 4px; }
+.status { min-height: 24px; margin: 0; color: #962c22; font-size: 14px; overflow-wrap: anywhere; }
+.link { display: inline-block; margin-top: 24px; font-size: 14px; text-decoration: underline; }
+.manager { margin: 28px 0; padding-top: 28px; border-top: 1px solid var(--line); }
+.manager h2 { margin: 8px 0 12px; font-size: 24px; }
+.credentialList { display: grid; gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+.credentialList li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; }
+.credentialList div { display: grid; gap: 5px; }
+.credentialList span { color: var(--muted); font-size: 12px; }
+.credentialList button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; }
+.addCredential { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+@media (max-width: 600px) { .addCredential { grid-template-columns: 1fr; } }
