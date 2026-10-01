@@ -8,6 +8,7 @@ beforeAll(async () => {
   await db.exec("create role anon; create role authenticated; create role service_role bypassrls; grant usage on schema public to anon, authenticated, service_role;");
   await db.exec(readFileSync(new URL("../supabase/migrations/202609290001_portfolio_passkeys.sql", import.meta.url), "utf8"));
   await db.exec(readFileSync(new URL("../supabase/migrations/202609300002_multi_account_passkeys.sql", import.meta.url), "utf8"));
+  await db.exec(readFileSync(new URL("../supabase/migrations/202609300003_private_items_crud.sql", import.meta.url), "utf8"));
 }, 30000);
 beforeEach(async () => {
   await db.exec("reset role; truncate public.portfolio_private_items, public.portfolio_passkey_credentials, public.portfolio_auth_sessions, public.portfolio_auth_challenges, public.portfolio_auth_rate_buckets, public.portfolio_auth_accounts cascade;");
@@ -74,4 +75,18 @@ test("multiple named Passkeys are listed and the last one cannot be deleted", as
   expect(rows.rows.map((row) => row.name)).toEqual(["노트북", "휴대폰"]);
   expect((await db.query<{ ok: boolean }>("select public.portfolio_delete_passkey('owner','first') ok")).rows[0].ok).toBe(true);
   expect((await db.query<{ ok: boolean }>("select public.portfolio_delete_passkey('owner','second') ok")).rows[0].ok).toBe(false);
+});
+
+test("service role can manage only explicitly account-scoped private items", async () => {
+  await db.exec("set role service_role; select public.portfolio_register_account('first','첫 계정','first-handle','노트북','first-key','key',0,'{}'); select public.portfolio_register_account('second','둘째 계정','second-handle','휴대폰','second-key','key',0,'{}');");
+  await db.query("insert into public.portfolio_private_items(account_id,category,title,description) values ('first','MEMO','첫 계정 추가 자료','첫 계정에서 만든 내용')");
+  await db.query("update public.portfolio_private_items set title='첫 계정 수정 자료' where account_id='first' and title='첫 계정 추가 자료'");
+  const first = await db.query<{ title: string }>("select title from public.portfolio_private_items where account_id='first' order by id");
+  const second = await db.query<{ title: string }>("select title from public.portfolio_private_items where account_id='second' order by id");
+  expect(first.rows).toHaveLength(4);
+  expect(first.rows.some((row) => row.title === "첫 계정 수정 자료")).toBe(true);
+  expect(second.rows).toHaveLength(3);
+  expect(second.rows.some((row) => row.title === "첫 계정 수정 자료")).toBe(false);
+  await db.query("delete from public.portfolio_private_items where account_id='first' and title='첫 계정 수정 자료'");
+  expect((await db.query("select id from public.portfolio_private_items where account_id='first'")).rows).toHaveLength(3);
 });

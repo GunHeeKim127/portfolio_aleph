@@ -10,10 +10,11 @@
 
 ## 2. Supabase
 
-Supabase SQL Editor에서 아래 파일을 번호 순서대로 **한 번씩** 실행하세요. 두 번째 파일은 기존 단일 소유자 데이터를 보존하면서 다중 계정·복수 Passkey 구조로 변경합니다.
+Supabase SQL Editor에서 아래 파일을 번호 순서대로 **한 번씩** 실행하세요. 두 번째 파일은 기존 단일 소유자 데이터를 보존하면서 다중 계정·복수 Passkey 구조로 변경하고, 세 번째 파일은 계정별 비공개 자료의 서버 전용 생성·수정·삭제 권한을 추가합니다.
 
 1. `supabase/migrations/202609290001_portfolio_passkeys.sql`
 2. `supabase/migrations/202609300002_multi_account_passkeys.sql`
+3. `supabase/migrations/202609300003_private_items_crud.sql`
 
 - `portfolio_auth_accounts`: 최대 두 개의 시연 계정과 WebAuthn user handle
 - `portfolio_passkey_credentials`: 계정별 여러 credential의 이름, ID, 공개키(base64url), counter, transports, 생성/사용 시각
@@ -84,7 +85,7 @@ RP ID는 origin의 호스트와 정확히 같아야 합니다. Host/X-Forwarded-
 
 ## 6. 보호되는 데이터 추가
 
-`app/private/page.tsx`는 데이터를 읽기 전에 `requireOwner()`로 세션 계정을 확인하고 그 계정 ID로만 `portfolio_private_items`를 조회합니다. `/api/private/items`는 요청자가 보낸 account ID를 사용하지 않습니다. `/api/private/accounts/[accountId]/items`는 세션 계정과 경로 계정이 다르면 403을 반환합니다. 새 private 진입점에도 같은 검사를 적용하세요.
+`app/private/page.tsx`는 데이터를 읽기 전에 `requireOwner()`로 세션 계정을 확인하고 그 계정 ID로만 `portfolio_private_items`를 조회합니다. `/api/private/items`의 GET·POST·PATCH·DELETE도 요청자가 보낸 account ID를 사용하지 않고 서버 세션의 계정 ID만 사용합니다. 수정·삭제는 `id`와 세션 계정을 함께 조건으로 검사하므로 다른 계정의 항목은 변경할 수 없습니다. `/api/private/accounts/[accountId]/items`는 세션 계정과 경로 계정이 다르면 403을 반환합니다. 과제 기준을 유지하기 위해 각 계정의 마지막 3개 자료는 삭제할 수 없습니다.
 
 ## 7. 검증
 

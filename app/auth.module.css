@@ -20,4 +20,11 @@
 .credentialList span { color: var(--muted); font-size: 12px; }
 .credentialList button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent; }
 .addCredential { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: end; }
+.itemActions { display: flex; gap: 8px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #e1e8c4; }
+.itemActions button, .itemFormHeading button { padding: 7px 11px; border: 1px solid #cad995; border-radius: 999px; background: #fff; font-size: 12px; }
+.itemForm { display: grid; gap: 14px; margin-top: 22px; padding: 22px; border: 1px solid #cad995; border-radius: 10px; background: rgba(255,255,255,.82); }
+.itemFormHeading { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+.itemFormHeading h2 { margin: 6px 0 0; font-size: 20px; }
+.itemForm textarea { width: 100%; padding: 12px; resize: vertical; border: 1px solid var(--line); border-radius: 8px; font: inherit; line-height: 1.6; }
+.itemForm textarea:focus-visible, .itemActions button:focus-visible, .itemFormHeading button:focus-visible { outline: 3px solid #6d7f00; outline-offset: 3px; }
 @media (max-width: 600px) { .addCredential { grid-template-columns: 1fr; } }
